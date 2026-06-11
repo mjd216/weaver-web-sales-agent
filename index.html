@@ -1,0 +1,658 @@
+
+<h2 class="sr-only">Atlas — Autonomous AI Sales Agent for Weaver Web Service. Full command center for Baltimore and Atlanta lead generation, ROI calculation, outreach scripting, and CRM management.</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --a1:#185FA5;--a1s:#E6F1FB;--a1t:#0C447C;
+  --a2:#1D9E75;--a2s:#E1F5EE;--a2t:#085041;
+  --a3:#D85A30;--a3s:#FAECE7;--a3t:#712B13;
+  --am:#BA7517;--ams:#FAEEDA;--amt:#633806;
+  --re:#A32D2D;--res:#FCEBEB;--ret:#501313;
+}
+#atlas{font-family:var(--font-sans,system-ui);font-size:14px;color:var(--color-text-primary);padding-bottom:2rem}
+.hdr{padding:14px 20px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.logo-box{width:34px;height:34px;background:var(--a1);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center}
+.logo-box i{font-size:18px;color:#fff}
+.brand{font-size:15px;font-weight:500;letter-spacing:-0.01em}
+.brand span{color:var(--a1)}
+.sub{font-size:11px;color:var(--color-text-tertiary)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:4px 10px;border-radius:9999px;border:0.5px solid var(--a2);color:var(--a2t);background:var(--a2s)}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:var(--a2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.nav-bar{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);padding:0 20px;overflow-x:auto;gap:0}
+.nav-btn{font-size:12px;font-weight:400;color:var(--color-text-secondary);background:none;border:none;border-bottom:2px solid transparent;padding:9px 14px;cursor:pointer;white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:5px}
+.nav-btn i{font-size:14px}
+.nav-btn:hover{color:var(--color-text-primary)}
+.nav-btn.on{color:var(--a1);border-bottom-color:var(--a1)}
+.body{padding:18px 20px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.stat-l{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px}
+.stat-v{font-size:22px;font-weight:500}
+.stat-s{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:14px;overflow:hidden}
+.card-hd{padding:11px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-title{font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+.card-title i{font-size:15px;color:var(--color-text-secondary)}
+.sec-lbl{font-size:10px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.btn{font-size:12px;padding:7px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all .12s;display:inline-flex;align-items:center;gap:5px}
+.btn i{font-size:13px}
+.btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.btn.primary{background:var(--a1);color:#fff;border-color:var(--a1)}
+.btn.primary:hover{opacity:.88}
+.btn.sm{font-size:11px;padding:5px 10px}
+.btn.full{width:100%;justify-content:center}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:background .1s}
+.row:last-child{border-bottom:none}
+.row:hover{background:var(--color-background-secondary)}
+.row-icon{width:30px;height:30px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.row-body{min-width:0}
+.row-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-meta{font-size:11px;color:var(--color-text-secondary);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-meta2{font-size:10px;color:var(--color-text-tertiary);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:10px;padding:3px 8px;border-radius:var(--border-radius-md);white-space:nowrap;font-weight:500}
+.tag-hot{background:var(--res);color:var(--re)}
+.tag-warm{background:var(--ams);color:var(--amt)}
+.tag-cool{background:var(--a1s);color:var(--a1t)}
+.tag-green{background:var(--a2s);color:var(--a2t)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:520px){.two-col{grid-template-columns:1fr}}
+.market-sw{display:flex;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);overflow:hidden}
+.market-sw button{font-size:11px;font-weight:400;background:none;border:none;padding:6px 14px;cursor:pointer;color:var(--color-text-secondary);transition:all .12s}
+.market-sw button.on{background:var(--a1);color:#fff}
+.phase-tab{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.phase-chip{font-size:11px;padding:5px 12px;border-radius:9999px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all .12s}
+.phase-chip.on{border-color:var(--a1);background:var(--a1s);color:var(--a1t)}
+.ai-box{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:14px}
+.ai-row{display:flex;gap:8px;margin-bottom:10px}
+.ai-row input,.ai-row select,.ai-row textarea{flex:1;font-size:13px}
+.ai-out{font-size:13px;line-height:1.75;color:var(--color-text-primary);border-top:0.5px solid var(--color-border-tertiary);padding-top:12px;margin-top:4px;white-space:pre-wrap;display:none}
+.ai-loading{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-tertiary)}
+.dots span{display:inline-block;width:4px;height:4px;background:var(--a1);border-radius:50%;margin:0 2px;animation:dots 1.2s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dots{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.hl{background:var(--ams);color:var(--amt);padding:0 3px;border-radius:3px;font-size:.9em}
+.script-blk{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-left:2px solid var(--a1);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:12px 14px;font-size:12px;line-height:1.8;color:var(--color-text-secondary);position:relative;margin-top:10px;white-space:pre-wrap}
+.copy-btn{position:absolute;top:8px;right:8px;font-size:10px;padding:3px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.copy-btn:hover{color:var(--a2t);border-color:var(--a2)}
+.info-box{background:var(--ams);border:0.5px solid var(--am);border-radius:var(--border-radius-md);padding:10px 13px;font-size:12px;color:var(--amt);display:flex;gap:8px;margin-bottom:12px}
+.info-box i{flex-shrink:0;font-size:14px;margin-top:1px}
+.list-row{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:0.5px solid var(--color-border-tertiary);gap:8px;font-size:13px}
+.list-row:last-child{border-bottom:none}
+.list-lbl{color:var(--color-text-secondary);font-size:12px;min-width:0;flex:1}
+.list-val{font-weight:500;text-align:right;flex-shrink:0}
+.step-row{display:flex;gap:12px;padding:11px 14px;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start}
+.step-row:last-child{border-bottom:none}
+.step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px}
+.step-body{flex:1;min-width:0}
+.step-title{font-size:13px;font-weight:500;margin-bottom:2px}
+.step-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.6}
+.crm-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.crm-row:last-child{border-bottom:none}
+.crm-status{font-size:10px;padding:3px 8px;border-radius:9999px;white-space:nowrap}
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+.roi-cell{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.roi-lbl{font-size:10px;color:var(--color-text-tertiary);margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.roi-val{font-size:18px;font-weight:500}
+.roi-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+</style>
+
+<div id="atlas">
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="logo-box"><i class="ti ti-world-bolt" aria-hidden="true"></i></div>
+    <div>
+      <div class="brand"><span>Atlas</span> — Weaver Web Service</div>
+      <div class="sub">Autonomous Sales Agent · Baltimore & Atlanta</div>
+    </div>
+  </div>
+  <div class="pill"><div class="pill-dot"></div>Agent online</div>
+</div>
+
+<div class="nav-bar" id="navBar"></div>
+<div class="body" id="body"></div>
+</div>
+
+<script>
+const TABS=[
+  {id:'dash',label:'Dashboard',icon:'ti-layout-dashboard'},
+  {id:'leads',label:'Phase A — Leads',icon:'ti-users'},
+  {id:'roi',label:'Phase B — ROI',icon:'ti-calculator'},
+  {id:'outreach',label:'Phase C — Outreach',icon:'ti-send'},
+  {id:'playbook',label:'Phase D — Playbook',icon:'ti-map'},
+  {id:'inbox',label:'Phase E — Replies',icon:'ti-inbox'},
+  {id:'crm',label:'CRM',icon:'ti-database'},
+];
+let tab='dash';
+let market='Baltimore';
+let aiBusy=false;
+
+const LEADS={
+  Baltimore:[
+    {name:"Vince's Barbershop",sector:"Barbershop",hood:"Cedonia",contact:"(410) 878-1809",channel:"Phone + Facebook",status:"Not contacted",temp:"hot",notes:"5-star Booksy, 100+ reviews, no website since 2015"},
+    {name:"Dario's Dominican Barbershop",sector:"Barbershop",hood:"Highlandtown",contact:"(443) 902-6576",channel:"Phone + Facebook",status:"Not contacted",temp:"hot",notes:"20+ yrs, bilingual market, 88 reviews"},
+    {name:"Dee's Forever Nails",sector:"Mobile Nail Salon",hood:"Baltimore City",contact:"Facebook DM",channel:"Facebook only",status:"Not contacted",temp:"hot",notes:"Mobile service — website + map = instant upgrade"},
+    {name:"Any-Ware Cleaning Services",sector:"Cleaning",hood:"Baltimore City",contact:"Facebook DM",channel:"Facebook only",status:"Not contacted",temp:"warm",notes:"289 likes, zero web presence, new business"},
+    {name:"AC Cleaning Services MD",sector:"Cleaning",hood:"Multi-area",contact:"Facebook DM",channel:"Facebook only",status:"Not contacted",temp:"warm",notes:"Serves 5 counties, no website despite wide reach"},
+    {name:"Douglas Enterprises LLC",sector:"Landscaping",hood:"Baltimore County",contact:"LawnStarter DM",channel:"LawnStarter only",status:"Not contacted",temp:"hot",notes:"Black-owned, family-operated, community brand story"},
+    {name:"Reflection Eternal Barbershop",sector:"Barbershop",hood:"Old Goucher",contact:"Via Baltimore Mag",channel:"Minimal online",status:"Not contacted",temp:"hot",notes:"Baltimore Magazine feature, chess mentorship program"},
+    {name:"Bmore Cutz",sector:"Barbershop",hood:"Greektown",contact:"Via Baltimore Mag",channel:"Minimal online",status:"Not contacted",temp:"hot",notes:"15-chair shop, owner Ivan Rodriguez"},
+    {name:"T and C Landscaping",sector:"Landscaping",hood:"Baltimore City",contact:"LawnStarter DM",channel:"LawnStarter only",status:"Not contacted",temp:"warm",notes:"Started to help aging family — great origin story"},
+    {name:"Flair Hair Salon",sector:"Hair Salon",hood:"East Baltimore",contact:"Via directory",channel:"Directory only",status:"Not contacted",temp:"warm",notes:"Full-service, active in local press"},
+    {name:"Food Truck Prospects (batch)",sector:"Food Truck",hood:"Citywide",contact:"Instagram DM",channel:"Instagram only",status:"Research needed",temp:"hot",notes:"Dozens on baltimorefoodtrucks.org with no site"},
+    {name:"Quality Care Services",sector:"Landscaping",hood:"Baltimore City",contact:"LawnStarter DM",channel:"LawnStarter only",status:"Not contacted",temp:"warm",notes:"Owner Milton Hall — father of 3, family story"},
+  ],
+  Atlanta:[
+    {name:"Sweet Auburn BBQ Collective",sector:"Restaurant",hood:"Sweet Auburn",contact:"Facebook DM",channel:"Facebook only",status:"Not contacted",temp:"hot",notes:"Rich culture, many Facebook-only operators"},
+    {name:"West End Natural Hair Studios",sector:"Hair Salon",hood:"West End",contact:"Instagram DM",channel:"Instagram only",status:"Not contacted",temp:"hot",notes:"Thriving Black-owned scene, minimal web presence"},
+    {name:"Decatur Home Cleaning Co",sector:"Cleaning",hood:"Decatur",contact:"Facebook DM",channel:"Facebook groups",status:"Not contacted",temp:"warm",notes:"Active in Nextdoor, no dedicated site"},
+    {name:"Buckhead Personal Trainers",sector:"Fitness",hood:"Buckhead",contact:"Instagram DM",channel:"Instagram only",status:"Not contacted",temp:"warm",notes:"High-income clientele, IG-only booking"},
+    {name:"East Atlanta Tattoo Collective",sector:"Tattoo",hood:"East Atlanta Village",contact:"Instagram DM",channel:"Instagram only",status:"Not contacted",temp:"warm",notes:"High-volume artists booking via DMs only"},
+    {name:"Atlanta Food Trucks (AFBA batch)",sector:"Food Truck",hood:"Citywide",contact:"AFBA directory",channel:"Instagram / Facebook",status:"Research needed",temp:"hot",notes:"AFBA directory — many members lack websites"},
+    {name:"Cascade Rd Landscapers",sector:"Landscaping",hood:"Cascade Heights",contact:"Google Maps",channel:"No web presence",status:"Not contacted",temp:"hot",notes:"Affluent neighborhood, many solo operators"},
+    {name:"Bankhead Auto Repair",sector:"Auto Repair",hood:"Bankhead",contact:"Google Maps",channel:"Maps listing only",status:"Not contacted",temp:"warm",notes:"Long-established, zero web, high community trust"},
+  ]
+};
+
+const ROI_DATA={
+  "Barbershop":{avg:35,extra:25,price:3000,months:3.4,desc:"$35 avg cut × 25 extra monthly bookings via Google Search"},
+  "Hair Salon":{avg:120,extra:15,price:4000,months:2.2,desc:"$120 avg service × 15 new clients/month from local SEO"},
+  "Nail Salon":{avg:65,extra:20,price:3000,months:2.3,desc:"$65 avg ticket × 20 extra bookings/month"},
+  "Cleaning":{avg:180,extra:8,price:2500,months:1.7,desc:"$180 avg clean × 8 new recurring clients/month"},
+  "Landscaping":{avg:200,extra:10,price:3500,months:1.75,desc:"$200 avg job × 10 new clients/month from quote form"},
+  "Restaurant":{avg:35,extra:30,price:3000,months:2.9,desc:"$35 avg order × 30 extra takeout/month via online ordering"},
+  "Food Truck":{avg:18,extra:40,price:1800,months:2.5,desc:"$18 avg order × 40 new customers/month locating truck via site"},
+  "Auto Repair":{avg:280,extra:8,price:3500,months:1.6,desc:"$280 avg repair × 8 new jobs/month from Google Maps"},
+  "HVAC / Plumbing":{avg:400,extra:6,price:4000,months:1.7,desc:"$400 avg call × 6 new service calls/month"},
+  "Tattoo Studio":{avg:200,extra:10,price:3500,months:1.75,desc:"$200 avg piece × 10 new bookings/month"},
+  "Fitness / Gym":{avg:150,extra:12,price:3000,months:1.7,desc:"$150/month membership × 12 new members from site"},
+  "Tax / Financial":{avg:350,extra:8,price:3500,months:1.25,desc:"$350 avg return × 8 new clients/tax season"},
+  "Childcare":{avg:1200,extra:3,price:5000,months:1.4,desc:"$1,200/month per child × 3 new enrollments"},
+  "Event Planning":{avg:2500,extra:2,price:5000,months:1,desc:"$2,500 avg event × 2 new bookings/month"},
+  "Real Estate":{avg:8000,extra:1,price:6000,months:.75,desc:"$8,000 avg commission × 1 extra deal/month from web presence"},
+};
+
+const SCRIPTS_DATA=[
+  {
+    id:"cold-email",label:"Cold email",icon:"ti-mail",color:"var(--a1)",
+    subject:"Your [Business Name] deserves to show up on Google",
+    body:`Hi [First Name],
+
+I was searching for [sector] in [Neighborhood] and came across [Business Name] — your [reviews / photos / story] stood out.
+
+I noticed you don't have a website yet. That means people searching Google right now can't find you — and they're going to your competitors instead.
+
+I'm Miles at Weaver Web Service. I'll build you a free mockup of what your site could look like — no obligation, no cost. If you like it, we talk next steps. If not, keep it.
+
+A website for a business like yours typically runs $[price], and pays for itself in [months] months.
+
+Worth a quick look?
+
+— Miles
+weaverwebservice.net | [phone]`,
+    cta:"Reply if you'd like a free website audit"
+  },
+  {
+    id:"cold-call",label:"Cold call script",icon:"ti-phone",color:"var(--a2)",
+    body:`[Opening — 5 sec]
+"Hey, is this [First Name]? This is Miles calling from Weaver Web Service — quick question, literally one minute, promise."
+
+[Pain point — 10 sec]
+"I was searching Google for [sector] in [Neighborhood] and your business didn't come up. I think you might be losing customers every week who search and can't find you."
+
+[Bridge — 15 sec]
+"We build websites specifically for [sector] businesses in [City] — and I put together a free mockup for [Business Name] that I'd love to walk you through. It takes 10 minutes on a call."
+
+[Close — 5 sec]
+"Is Thursday or Friday better for a quick chat, or does next week work better for you?"`,
+    cta:"Book a 10-minute intro call"
+  },
+  {
+    id:"instagram",label:"Instagram / Facebook DM",icon:"ti-brand-instagram",color:"var(--a3)",
+    body:`Hey [Name] — love what you've built with [Business Name]!
+
+Quick thought: with your [X followers / reviews], a lot of people in [City] are already searching Google for [sector] near them — but right now they can't find you.
+
+I build websites for local [sector] businesses and I'd love to put together a free mockup showing what yours could look like — zero pressure, takes me 20 min.
+
+Want me to shoot it over? — Miles @ Weaver Web`,
+    cta:"Send mockup → no obligation"
+  },
+  {
+    id:"followup",label:"Follow-up (Day 5–7)",icon:"ti-refresh",color:"var(--am)",
+    body:`Hey [Name], just circling back from last week.
+
+I went ahead and built out a quick mockup for [Business Name] — it shows your services, booking, photos, and Google SEO in action.
+
+Zero commitment to see it. Can I send it over?
+
+— Miles`,
+    cta:"Send mockup link"
+  },
+];
+
+const OBJECTION_TYPES=[
+  {id:"budget",label:"Can't afford it right now",icon:"ti-currency-dollar",color:"var(--re)"},
+  {id:"social",label:"I already have Facebook / Instagram",icon:"ti-brand-instagram",color:"var(--a3)"},
+  {id:"busy",label:"Too busy / bad timing",icon:"ti-clock",color:"var(--am)"},
+  {id:"diy",label:"I can build it myself",icon:"ti-tools",color:"var(--a1)"},
+  {id:"skeptical",label:"How do I know it'll work?",icon:"ti-shield-question",color:"var(--a2)"},
+];
+
+const OBJECTION_REPLIES={
+  budget:`Totally fair — I get it. Here's the honest truth though: the site is designed to pay for itself. Most clients in your field recoup the cost from 2–3 new customers the site brings in.
+
+And I don't have agency prices. Starter sites begin at $1,500, and I do payment plans — as low as $300/month.
+
+Would it help to just see the mockup first? No invoice, no commitment — just a look. Then you decide.
+
+Does that work?`,
+  social:`That's smart — social is real. But here's the difference:
+
+Facebook and Instagram are platforms you rent. The algorithm controls who sees you, they can suspend your page, and — most importantly — they don't show up when someone Googles "[your business type] near me."
+
+A website is yours permanently. It works 24/7, shows up in Google Search, and lets customers book or get quotes even while you sleep.
+
+Think of your site as home base, and social as the engine that drives people there. They're stronger together.
+
+Want to see what that looks like for [Business Name]?`,
+  busy:`Completely understand — you're running a business, not waiting by email.
+
+Here's the lowest-friction option: I'll send you a one-page PDF mockup of what your site could look like. Takes you 30 seconds to glance at. If you love it, we schedule a 10-minute call at your convenience. If you don't, no follow-up.
+
+Can I send that over to you?`,
+  diy:`Absolutely — and there are solid tools out there. The difference is time and ranking.
+
+DIY builders like Wix and Squarespace get you a site, but they rarely rank on Google without specific technical setup — schema markup, Core Web Vitals, local SEO signals. That's where most business owners get stuck.
+
+I handle all of that, and I build specifically for [City] businesses so your site shows up when locals search.
+
+I'll send you the free mockup — you can compare it to what you'd build yourself. Fair?`,
+  skeptical:`That's the right question to ask. Here's what I can offer:
+
+1. I'll show you 3–5 Baltimore / Atlanta businesses I've built for — all local, all real, all ranking.
+2. I'll give you a 30-day performance check after launch — if Google hasn't indexed the site, I fix it free.
+3. Payment is split: half up front, half after you approve the live site. You don't pay in full until you're happy.
+
+Want me to send you the portfolio and mockup together?`
+};
+
+const CRM=[
+  {name:"Vince's Barbershop",market:"Baltimore",sector:"Barbershop",status:"Not contacted",stage:"Lead",next:"Send cold text + Instagram DM",roi:"$875/mo · 3.4 mo payback"},
+  {name:"Dee's Forever Nails",market:"Baltimore",sector:"Nail Salon",status:"Mockup sent",stage:"Warm",next:"Follow up Day 7 — check open",roi:"$1,300/mo · 2.3 mo payback"},
+  {name:"AC Cleaning Services",market:"Baltimore",sector:"Cleaning",status:"Proposal out",stage:"Hot",next:"Awaiting decision — ping Tuesday",roi:"$1,440/mo · 1.7 mo payback"},
+  {name:"West End Hair Studio",market:"Atlanta",sector:"Hair Salon",status:"Not contacted",stage:"Lead",next:"Instagram DM with mockup",roi:"$1,800/mo · 2.2 mo payback"},
+  {name:"Cascade Rd Landscaper",market:"Atlanta",sector:"Landscaping",status:"Replied — budget concern",stage:"Objection",next:"Send objection reframe (budget)",roi:"$2,000/mo · 1.75 mo payback"},
+];
+
+const PLAYBOOK_STEPS={
+  Baltimore:[
+    {day:"Monday",task:"Google Maps sweep",desc:'Search "barbershop Baltimore MD", "cleaning service Baltimore", "nail salon Highlandtown" etc. Filter listings with no website link. Log business name, phone, neighborhood into tracker.'},
+    {day:"Tuesday",task:"Facebook research",desc:'Search "[sector] Baltimore" → Pages tab. Look for pages with 100–2,000 followers, no website in About. Note page URL, phone, and last post date.'},
+    {day:"Wednesday",task:"Instagram hashtag sweep",desc:'Search #baltimorebarber #bmoreeats #bmorecleans #baltimoretattoartist. Target accounts 500–5,000 followers with no link in bio. Screenshot + log.'},
+    {day:"Thursday",task:"Directory deep-dive",desc:'Check baltimorefoodtrucks.org member list (shows website status). Search Maryland MHIC DB for contractors with no Google site. Check IRS PTIN directory for tax preparers.'},
+    {day:"Friday",task:"First touch + follow-ups",desc:'Send cold DMs/texts to new leads from M–Th. Follow up Day 5–7 on prior week outreach. Update CRM stages. Schedule next week mockup builds for warm leads.'},
+  ],
+  Atlanta:[
+    {day:"Monday",task:"Google Maps sweep",desc:'Search "soul food restaurant Atlanta", "natural hair salon West End Atlanta", "landscaping Cascade Heights". No website = target. Log name, phone, area.'},
+    {day:"Tuesday",task:"Facebook & community groups",desc:'Search "Atlanta small business" Facebook groups. Watch for businesses posting services with no website link. Also check "Buy Black Atlanta" and "Atlanta Entrepreneurs" groups.'},
+    {day:"Wednesday",task:"Instagram sweep",desc:'Search #atlantabarber #atlantanails #atlantafoodtruck #westendatlanta. Target 500–5,000 followers, no link in bio. DM from personal vs. agency account for warmer open rate.'},
+    {day:"Thursday",task:"AFBA + Yelp research",desc:'Browse Atlanta Food Truck Association member page. Search Yelp Atlanta by category — businesses with no website listed. Check Atlanta Chamber of Commerce small biz directory.'},
+    {day:"Friday",task:"Partner outreach (Atlanta)",desc:'Coordinate with Atlanta co-founder on in-person visits. BNI chapter meeting leads, Chamber of Commerce connections. Upload new in-person contacts to shared CRM.'},
+  ]
+};
+
+function hl(txt){return txt.replace(/\[([^\]]+)\]/g,'<span class="hl">[$1]</span>')}
+function mk(n){return n.charAt(0)+n.split(' ').slice(-1)[0].charAt(0)}
+
+function renderNav(){
+  document.getElementById('navBar').innerHTML=TABS.map(t=>`
+    <button class="nav-btn ${tab===t.id?'on':''}" onclick="setTab('${t.id}')">
+      <i class="ti ${t.icon}" aria-hidden="true"></i>${t.label}
+    </button>`).join('');
+}
+
+function setTab(id){tab=id;renderNav();renderBody()}
+function setMarket(m){market=m;renderBody()}
+
+async function runAI(prompt,outId,btnId,sys){
+  if(aiBusy)return;
+  aiBusy=true;
+  const out=document.getElementById(outId);
+  const btn=document.getElementById(btnId);
+  if(!out)return;
+  out.style.display='block';
+  out.innerHTML='<div class="ai-loading"><i class="ti ti-robot" style="font-size:14px"></i> Atlas thinking<div class="dots"><span></span><span></span><span></span></div></div>';
+  if(btn)btn.disabled=true;
+  const systemPrompt=sys||`You are Atlas, the AI sales agent for Weaver Web Service. You help find, qualify, and write outreach for small businesses in Baltimore and Atlanta that have no website. You write in a direct, human, peer-to-peer tone. Never use jargon. Always include concrete numbers. Keep responses focused and actionable. Format cleanly with line breaks.`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:systemPrompt,messages:[{role:'user',content:prompt}]})
+    });
+    const d=await r.json();
+    const txt=d.content?.map(b=>b.text||'').join('')||'No response.';
+    out.innerHTML=`<div style="font-size:10px;color:var(--color-text-tertiary);margin-bottom:8px;font-weight:500;text-transform:uppercase;letter-spacing:.06em">Atlas output — review before sending</div><div style="white-space:pre-wrap;line-height:1.75">${hl(txt)}</div><div style="margin-top:12px;display:flex;gap:8px"><button class="btn sm" onclick="navigator.clipboard.writeText(document.getElementById('${outId}').innerText)"><i class="ti ti-copy"></i> Copy</button><button class="btn sm" onclick="sendPrompt('Refine this: make it shorter and more conversational ↗')">Refine ↗</button></div>`;
+  }catch(e){
+    out.innerHTML='<div style="color:var(--color-text-danger);font-size:12px">Connection error. Try again.</div>';
+  }
+  aiBusy=false;
+  if(btn)btn.disabled=false;
+}
+
+function renderBody(){
+  const el=document.getElementById('body');
+  if(tab==='dash') el.innerHTML=renderDash();
+  else if(tab==='leads') el.innerHTML=renderLeads();
+  else if(tab==='roi') el.innerHTML=renderROI();
+  else if(tab==='outreach') el.innerHTML=renderOutreach();
+  else if(tab==='playbook') el.innerHTML=renderPlaybook();
+  else if(tab==='inbox') el.innerHTML=renderInbox();
+  else if(tab==='crm') el.innerHTML=renderCRM();
+}
+
+function renderDash(){
+  const ls=LEADS[market];
+  const hot=ls.filter(l=>l.temp==='hot').length;
+  return `
+  <div class="stat-row">
+    <div class="stat"><div class="stat-l">Active market</div><div class="stat-v" style="font-size:18px">${market}</div><div class="stat-s">Switch below</div></div>
+    <div class="stat"><div class="stat-l">Verified leads</div><div class="stat-v">${ls.length}</div><div class="stat-s">${hot} high priority</div></div>
+    <div class="stat"><div class="stat-l">Site range</div><div class="stat-v" style="font-size:16px">$1.5K–15K</div><div class="stat-s">avg close $4,500</div></div>
+    <div class="stat"><div class="stat-l">MRR / client</div><div class="stat-v" style="font-size:16px">$49–199</div><div class="stat-s">hosting & support</div></div>
+  </div>
+  <div class="info-box"><i class="ti ti-clock" aria-hidden="true"></i><span>Japan time edge: send at 8–10pm JST → Baltimore/Atlanta inboxes at 7–9am local. Best open-rate window.</span></div>
+  <div class="market-sw" style="margin-bottom:14px">
+    <button class="${market==='Baltimore'?'on':''}" onclick="setMarket('Baltimore')">Baltimore</button>
+    <button class="${market==='Atlanta'?'on':''}" onclick="setMarket('Atlanta')">Atlanta</button>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-title"><i class="ti ti-flame" aria-hidden="true"></i> Priority leads — ${market}</span><button class="btn sm" onclick="setTab('leads')">All leads</button></div>
+    ${ls.filter(l=>l.temp==='hot').slice(0,5).map(l=>`
+      <div class="row" onclick="setTab('outreach')">
+        <div class="row-icon" style="background:var(--res)"><i class="ti ti-building-store" style="font-size:15px;color:var(--re)" aria-hidden="true"></i></div>
+        <div class="row-body"><div class="row-name">${l.name}</div><div class="row-meta">${l.sector} · ${l.hood}</div><div class="row-meta2">${l.notes}</div></div>
+        <div><span class="tag tag-hot">Hot</span></div>
+      </div>`).join('')}
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-hd"><span class="card-title"><i class="ti ti-target" aria-hidden="true"></i> Quick actions</span></div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:7px">
+        <button class="btn primary full" onclick="setTab('leads')"><i class="ti ti-users"></i> Browse all leads ↗</button>
+        <button class="btn full" onclick="setTab('outreach')"><i class="ti ti-send"></i> Generate scripts</button>
+        <button class="btn full" onclick="setTab('roi')"><i class="ti ti-calculator"></i> Calculate ROI</button>
+        <button class="btn full" onclick="sendPrompt('Atlas: find me 5 new ${market} food truck businesses with no website. Give names, Instagram handles, follower count, and best outreach channel.')"><i class="ti ti-sparkles"></i> Find new leads ↗</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span class="card-title"><i class="ti ti-git-branch" aria-hidden="true"></i> Pipeline stages</span></div>
+      ${[['Lead','Not contacted','#888'],['Warm','Mockup sent','var(--am)'],['Hot','Proposal out','var(--a3)'],['Won','Closed','var(--a2)'],['Objection','Needs reframe','var(--re)']].map(([s,d,c])=>`
+        <div class="list-row"><div class="list-lbl">${d}</div><span class="tag" style="background:${c}18;color:${c}">${s}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderLeads(){
+  const ls=LEADS[market];
+  return `
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <div class="sec-lbl" style="margin:0">Phase A — Lead identification · ${market}</div>
+    <div class="market-sw">
+      <button class="${market==='Baltimore'?'on':''}" onclick="setMarket('Baltimore')">Baltimore</button>
+      <button class="${market==='Atlanta'?'on':''}" onclick="setMarket('Atlanta')">Atlanta</button>
+    </div>
+  </div>
+  <div class="info-box"><i class="ti ti-info-circle" aria-hidden="true"></i><span>These leads were sourced via Google Maps, Facebook, Instagram, local directories, and press. All confirmed no-website at time of research. Verify before outreach.</span></div>
+  <div class="card">
+    ${ls.map(l=>`
+      <div class="row">
+        <div class="row-icon" style="background:${l.temp==='hot'?'var(--res)':'var(--ams)'}">
+          <i class="ti ti-building-store" style="font-size:15px;color:${l.temp==='hot'?'var(--re)':'var(--am)'}" aria-hidden="true"></i>
+        </div>
+        <div class="row-body">
+          <div class="row-name">${l.name}</div>
+          <div class="row-meta">${l.sector} · ${l.hood} · ${l.channel}</div>
+          <div class="row-meta2">${l.notes}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <span class="tag ${l.temp==='hot'?'tag-hot':'tag-warm'}">${l.temp==='hot'?'Hot':'Warm'}</span>
+          <button class="btn sm" onclick="prefillOutreach('${l.name.replace(/'/g,"\\'").replace(/"/g,'\\"')}','${l.sector}','${l.hood}')">Pitch</button>
+        </div>
+      </div>`).join('')}
+  </div>
+  <div class="ai-box">
+    <div class="sec-lbl">AI lead discovery</div>
+    <div class="ai-row">
+      <input id="leadQuery" placeholder="e.g. plumbers in Atlanta without websites..." />
+      <button class="btn primary" id="leadBtn" onclick="runLeadAI()"><i class="ti ti-search"></i> Find leads</button>
+    </div>
+    <div id="leadOut" class="ai-out"></div>
+  </div>`;
+}
+
+function renderROI(){
+  const sectors=Object.keys(ROI_DATA);
+  let sel=sectors[0];
+  return `
+  <div class="sec-lbl">Phase B — ROI calculator</div>
+  <div class="info-box"><i class="ti ti-calculator" aria-hidden="true"></i><span>Formula: Monthly gain = Avg order value × additional monthly customers from website. Payback = site price ÷ monthly gain.</span></div>
+  <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap" id="roiChips">
+    ${sectors.map(s=>`<button class="phase-chip ${s===sel?'on':''}" onclick="pickROI('${s}')">${s}</button>`).join('')}
+  </div>
+  <div id="roiPanel"></div>
+  <div class="ai-box" style="margin-top:14px">
+    <div class="sec-lbl">Custom ROI calculation</div>
+    <div class="ai-row">
+      <input id="roiInput" placeholder="e.g. Baltimore nail salon, $75 avg ticket, 18 extra clients/month..." />
+      <button class="btn primary" id="roiBtn" onclick="runROIAI()"><i class="ti ti-calculator"></i> Calculate</button>
+    </div>
+    <div id="roiOut" class="ai-out"></div>
+  </div>
+  <script>
+    function pickROI(s){
+      document.querySelectorAll('#roiChips .phase-chip').forEach(c=>c.classList.toggle('on',c.textContent.trim()===s));
+      const d=JSON.parse('${JSON.stringify(ROI_DATA).replace(/'/g,"\\'")}')[s];
+      if(!d)return;
+      const monthly=d.avg*d.extra;
+      const panel=document.getElementById('roiPanel');
+      panel.innerHTML=\`
+      <div class="card">
+        <div class="card-hd"><span class="card-title"><i class="ti ti-trending-up" aria-hidden="true"></i>\${s} — ROI breakdown</span></div>
+        <div class="roi-grid">
+          <div class="roi-cell"><div class="roi-lbl">Monthly gain</div><div class="roi-val">$\${monthly.toLocaleString()}</div><div class="roi-sub">\${d.desc}</div></div>
+          <div class="roi-cell"><div class="roi-lbl">Site cost</div><div class="roi-val">$\${d.price.toLocaleString()}</div><div class="roi-sub">Weaver Professional tier</div></div>
+          <div class="roi-cell"><div class="roi-lbl">Payback period</div><div class="roi-val">\${d.months} mo</div><div class="roi-sub">Investment fully recovered</div></div>
+          <div class="roi-cell"><div class="roi-lbl">Year 1 net gain</div><div class="roi-val">$\${(monthly*12-d.price).toLocaleString()}</div><div class="roi-sub">After site cost</div></div>
+        </div>
+        <div style="padding:12px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-secondary);line-height:1.7">
+          A website would likely bring you <strong>\${d.extra} new customers per month</strong>, adding <strong>$\${monthly.toLocaleString()} in monthly revenue</strong>. Our \${s} package starts at $\${d.price.toLocaleString()}, so you'd recoup your investment in just <strong>\${d.months} months</strong> — and every month after that is pure profit from the site.
+        </div>
+      </div>\`;
+    }
+    setTimeout(()=>pickROI('${sel}'),50);
+  <\/script>`;
+}
+
+function renderOutreach(){
+  return `
+  <div class="sec-lbl">Phase C — Outreach scripts</div>
+  <div class="ai-box">
+    <div class="sec-lbl">AI script generator</div>
+    <div class="ai-row">
+      <input id="oInput" placeholder="Describe the prospect: sector, city, followers, platform..." />
+      <select id="oChannel" style="max-width:140px">
+        <option>Instagram DM</option>
+        <option>Cold email</option>
+        <option>Cold call</option>
+        <option>SMS / text</option>
+        <option>Follow-up</option>
+      </select>
+    </div>
+    <div class="ai-row">
+      <button class="btn primary" id="oBtn" onclick="runOutreachAI()"><i class="ti ti-sparkles"></i> Generate script</button>
+      <button class="btn" onclick="sendPrompt('Atlas: write me a cold Instagram DM for a Baltimore food truck with 2,000 Instagram followers and no website. Keep it under 80 words.')">Example ↗</button>
+    </div>
+    <div id="oOut" class="ai-out"></div>
+  </div>
+  <div class="sec-lbl">Ready-made script library</div>
+  ${SCRIPTS_DATA.map((s,i)=>`
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-hd" style="cursor:pointer" onclick="toggleScript('s${i}')">
+        <span class="card-title"><i class="ti ${s.icon}" style="color:${s.color}" aria-hidden="true"></i>${s.label}</span>
+        <span style="font-size:11px;color:var(--color-text-tertiary)">CTA: ${s.cta}</span>
+      </div>
+      <div id="s${i}" style="display:none;padding:0 14px 14px">
+        ${s.subject?`<div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:6px">Subject: <strong>${s.subject}</strong></div>`:''}
+        <div class="script-blk"><button class="copy-btn" onclick="copyRaw(${i})"><i class="ti ti-copy"></i> Copy</button>${hl(s.body)}</div>
+      </div>
+    </div>`).join('')}`;
+}
+
+function renderPlaybook(){
+  const steps=PLAYBOOK_STEPS[market];
+  return `
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <div class="sec-lbl" style="margin:0">Phase D — Weekly lead gen playbook · ${market}</div>
+    <div class="market-sw">
+      <button class="${market==='Baltimore'?'on':''}" onclick="setMarket('Baltimore')">Baltimore</button>
+      <button class="${market==='Atlanta'?'on':''}" onclick="setMarket('Atlanta')">Atlanta</button>
+    </div>
+  </div>
+  <div class="info-box"><i class="ti ti-calendar" aria-hidden="true"></i><span>Follow this weekly routine to generate 50+ no-website leads per city per month. Consistency beats any single tactic.</span></div>
+  <div class="card" style="margin-bottom:14px">
+    ${steps.map((s,i)=>`
+      <div class="step-row">
+        <div class="step-num" style="background:var(--a1s);color:var(--a1t)">${['M','T','W','Th','F'][i]}</div>
+        <div class="step-body">
+          <div class="step-title">${s.day} — ${s.task}</div>
+          <div class="step-desc">${s.desc}</div>
+        </div>
+      </div>`).join('')}
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-hd"><span class="card-title"><i class="ti ti-search" aria-hidden="true"></i> Search operators & sources</span></div>
+    ${[
+      ['Google Maps filter','Search "[sector] [city]" → businesses without globe icon = no website'],
+      ['Facebook operator',`Search: "[sector] Baltimore" → Pages → filter: no website in About`],
+      ['Instagram hashtags',market==='Baltimore'?'#baltimorebarber #bmoreeats #bmorecleans #baltimoretattoartist #bmorebeauty':'#atlantabarber #atlantanails #atlantafoodtruck #westendatlanta #atlantabiz'],
+      ['Directory shortcut',market==='Baltimore'?'baltimorefoodtrucks.org member list shows website status explicitly':'Atlanta Food Truck Association (AFBA) member directory'],
+      ['License database',market==='Baltimore'?'Maryland MHIC license lookup → cross-ref Google for no website':'Georgia Secretary of State biz search → cross-ref Google'],
+      ['IRS PTIN lookup','Find licensed tax preparers in city — many operate with no website'],
+    ].map(([src,hint])=>`<div class="list-row"><div style="font-size:12px;font-weight:500;min-width:160px;flex-shrink:0">${src}</div><div class="list-lbl">${hint}</div></div>`).join('')}
+  </div>
+  <button class="btn primary full" onclick="sendPrompt('Atlas: give me 20 Google Maps search queries I can use right now to find ${market} businesses with no website. Include 10 different sectors and specific neighborhood modifiers.')">
+    <i class="ti ti-list-search"></i> Generate 20 search queries for ${market} ↗
+  </button>`;
+}
+
+function renderInbox(){
+  return `
+  <div class="sec-lbl">Phase E — Prospect reply handler</div>
+  <div class="info-box"><i class="ti ti-mail-opened" aria-hidden="true"></i><span>Paste a reply you received. Atlas will classify intent, write a reframe response, and give you a CRM status update.</span></div>
+  <div class="ai-box" style="margin-bottom:14px">
+    <div class="sec-lbl">Paste prospect reply</div>
+    <div class="ai-row">
+      <textarea id="replyInput" rows="4" placeholder="Paste what the prospect wrote here..."></textarea>
+    </div>
+    <div class="ai-row">
+      <button class="btn primary" id="replyBtn" onclick="runReplyAI()"><i class="ti ti-brain"></i> Analyze & respond</button>
+    </div>
+    <div id="replyOut" class="ai-out"></div>
+  </div>
+  <div class="sec-lbl">Common objection responses</div>
+  ${OBJECTION_TYPES.map(o=>`
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-hd" style="cursor:pointer" onclick="toggleObj('obj_${o.id}')">
+        <span class="card-title"><i class="ti ${o.icon}" style="color:${o.color}" aria-hidden="true"></i>${o.label}</span>
+        <span style="font-size:11px;color:var(--color-text-tertiary)">Click to view reply</span>
+      </div>
+      <div id="obj_${o.id}" style="display:none;padding:0 14px 14px">
+        <div class="script-blk"><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${OBJECTION_REPLIES[o.id].replace(/`/g,'\\`')}\`)"><i class="ti ti-copy"></i> Copy</button>${hl(OBJECTION_REPLIES[o.id])}</div>
+      </div>
+    </div>`).join('')}`;
+}
+
+function renderCRM(){
+  return `
+  <div class="sec-lbl">CRM — Deal pipeline</div>
+  <div class="info-box"><i class="ti ti-database" aria-hidden="true"></i><span>Update deal stages after each touchpoint. Use Phase E reply handler when a prospect responds. Aim for 3 touches before marking as lost.</span></div>
+  <div class="card">
+    ${CRM.map(c=>{
+      const stageColor={Lead:'var(--a1)',Warm:'var(--am)',Hot:'var(--a3)',Won:'var(--a2)',Objection:'var(--re)'}[c.stage]||'var(--a1)';
+      return `<div class="crm-row">
+        <div style="width:32px;height:32px;border-radius:50%;background:${stageColor}18;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:500;color:${stageColor}">${mk(c.name)}</div>
+        <div style="flex:1;min-width:0;margin-left:8px">
+          <div style="font-size:13px;font-weight:500">${c.name}</div>
+          <div style="font-size:11px;color:var(--color-text-secondary)">${c.sector} · ${c.market}</div>
+          <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:1px">${c.next}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <span class="crm-status" style="background:${stageColor}18;color:${stageColor}">${c.stage}</span>
+          <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:3px">${c.roi}</div>
+        </div>
+      </div>`;}).join('')}
+  </div>
+  <div class="two-col">
+    <button class="btn full" onclick="sendPrompt('Atlas: write a CRM hygiene report for Weaver Web Service. Summarize where each deal is, what the next action is, and flag anything that needs urgent follow-up.')"><i class="ti ti-report"></i> CRM report ↗</button>
+    <button class="btn primary full" onclick="sendPrompt('Atlas: I need a follow-up sequence for a lead that went cold after my first message 10 days ago. Write 3 messages spaced 5 days apart.')"><i class="ti ti-repeat"></i> Cold reactivation ↗</button>
+  </div>`;
+}
+
+function toggleScript(id){
+  const el=document.getElementById(id);
+  if(el)el.style.display=el.style.display==='none'?'block':'none';
+}
+
+function toggleObj(id){
+  const el=document.getElementById(id);
+  if(el)el.style.display=el.style.display==='none'?'block':'none';
+}
+
+function copyRaw(i){
+  navigator.clipboard.writeText(SCRIPTS_DATA[i].body);
+}
+
+function prefillOutreach(name,sector,hood){
+  setTab('outreach');
+  setTimeout(()=>{
+    const inp=document.getElementById('oInput');
+    if(inp)inp.value=`${sector} business: "${name}" in ${hood}, no website. Write a personalized cold Instagram DM.`;
+    runOutreachAI();
+  },100);
+}
+
+function runLeadAI(){
+  const q=document.getElementById('leadQuery')?.value?.trim();
+  if(!q)return;
+  runAI(`Find "no website" leads for: ${q}. Give me a structured list with: Business Name, City, Sector, How to find contact info, Channel to use (email/Instagram/Facebook/phone), and a one-sentence ROI hook. Format as a clean numbered list.`,'leadOut','leadBtn');
+}
+
+function runOutreachAI(){
+  const q=document.getElementById('oInput')?.value?.trim();
+  const ch=document.getElementById('oChannel')?.value||'Instagram DM';
+  if(!q)return;
+  const sys=`You are Atlas, AI sales agent for Weaver Web Service. Write a ${ch} for the described prospect. Rules: under 120 words for DM, under 200 for email. Human, direct, zero jargon. Offer a free mockup as CTA. Sign off as Miles @ Weaver Web. Include: ROI Hook (1 line) and CRM Status (1 line) at the end.`;
+  runAI(q,'oOut','oBtn',sys);
+}
+
+function runROIAI(){
+  const q=document.getElementById('roiInput')?.value?.trim();
+  if(!q)return;
+  const sys=`You are Atlas. Calculate website ROI for the described business. Use: Monthly gain = avg order × extra monthly customers. Output: Monthly gain, Site cost (Weaver pricing), Payback period, Year 1 net, and a 2-sentence pitch paragraph the sales rep can read verbatim. Be specific with numbers.`;
+  runAI(q,'roiOut','roiBtn',sys);
+}
+
+function runReplyAI(){
+  const q=document.getElementById('replyInput')?.value?.trim();
+  if(!q)return;
+  const sys=`You are Atlas. A prospect sent this reply. Do 3 things: 1) INTENT: Classify as warm/cold/timing/budget in one line. 2) REPLY: Write a single short reply (under 100 words) that validates their concern, reframes with ROI or low risk, ends with a yes/no question. 3) CRM STATUS: One-line update. Format with clear headers.`;
+  runAI(q,'replyOut','replyBtn',sys);
+}
+
+renderNav();
+renderBody();
+</script>
